@@ -1,0 +1,32 @@
+[project]
+name = "archviewer"
+version = "0.1.0"
+description = "Scans code into a dependency model for the architecture viewer."
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "pytest>=9.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+# Measure the installed package by name. Narrowed to archviewer.model, .scanner
+# and .layering in S1-04, once those packages exist (decision: coverage gate).
+source_pkgs = ["archviewer"]
+# Line coverage only, to match NFR6. Branch measurement would turn the total
+# that fail_under checks into a combined line-and-branch figure.
+branch = false
+
+[tool.coverage.report]
+# NFR6 gate: `coverage report` exits with an error below this percentage.
+fail_under = 80
+show_missing = true
