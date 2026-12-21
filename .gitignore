@@ -5,6 +5,18 @@
 # macOS
 .DS_Store
 
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Coverage output (uploaded by CI as artefacts, never committed)
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+htmlcov/
+
 # Claude Code local files
 .claude/settings.local.json
 .claude/.cc-writes
