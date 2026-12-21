@@ -428,6 +428,15 @@ From S1-18 onwards, pip-licenses checks this automatically in CI.
 
 ---
 
+## Draft quality-control evidence (for section 4 of the evidence tracker, K25)
+
+| Date | What was checked | How | Result | What it shows |
+|---|---|---|---|---|
+| 21 Dec 2026 | The 80% line coverage gate (NFR6) | A throwaway pull request added an untested module (`_gate_check.py`), so total coverage fell to 20% | CI went red at the "Coverage gate" step; the coverage reports still uploaded. The pull request was closed without merging | This was a deliberate test, not a real defect caught: it proves the gate blocks a drop below 80% before code can merge |
+| 18 Dec 2026 | Claude's advice on branch coverage | While writing the config, Claude re-checked how coverage.py's `fail_under` treats branch data and flagged its own mistake to me | The advice was wrong: with branch measurement on, the gated total becomes a combined line-and-branch figure, not line coverage | A reviewed AI claim corrected before it reached the code; branch measurement is off (see the coverage gate decision) |
+
+---
+
 ## Draft AI use log row (for section 8 of the evidence tracker)
 
 | Task | What Claude produced | Accepted, changed or rejected | How it was checked |
@@ -438,7 +447,7 @@ From S1-18 onwards, pip-licenses checks this automatically in CI.
 | Follow-up email to James | A draft email with eight questions about the ticker app | Changed: I corrected the holiday plan (I'm working, with only 5 days off) and confirmed the survey. Claude corrected its own engineer count (2 or 3) to match the proposal (4 to 6) | Read by me before sending |
 | CI checks beyond the quality gates | Options A, B, B+ and C with licences and costs; SonarQube assessed when I asked about it | I rejected SonarQube and chose B+ | Licences and free-tier limits to be confirmed when each tool is added |
 | Inventory of the pilot repository, and the scope decision | A count of files by type, plus a summary of the manifest, CI and configuration files (no source code was read; `.env` files were skipped); options A to C for handling a TypeScript pilot repository | I chose B (FR2 becomes a Must; FR10, FR8 and FR9 cut) | The inventory ran on my own machine only. The scope change is still to be agreed with James |
-| S1-03: CI workflow and the 80% coverage gate | Options for four choices (coverage tool, gate scope, line or branch, pinning actions); the coverage settings in `pyproject.toml`; `.github/workflows/ci.yml` with SHA-pinned actions; licence look-ups for the actions | All four recommendations accepted. Claude corrected its own claim that branch data could be shown while the gate stays line-only (it would change the gated total), so branch measurement is off | To do: SHAs checked by me with `git ls-remote`; gate proved by a throwaway pull request that drops coverage below 80% and goes red, then a real pull request that goes green |
+| S1-03: CI workflow and the 80% coverage gate | Options for four choices (coverage tool, gate scope, line or branch, pinning actions); the coverage settings in `pyproject.toml`; `.github/workflows/ci.yml` with SHA-pinned actions; licence look-ups for the actions | All four recommendations accepted. Claude corrected its own claim that branch data could be shown while the gate stays line-only (it would change the gated total), so branch measurement is off | SHAs checked by me with `git ls-remote` against GitHub. Coverage 7.18.0 licence read from its `METADATA`. Gate run locally (100%), then in CI: green on the S1-03 pull request, red on a throwaway pull request at 20% (screenshots kept) |
 
 ---
 
