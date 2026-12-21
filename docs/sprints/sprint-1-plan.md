@@ -34,7 +34,7 @@ every line. Actuals are filled in at the sprint end, for the estimate comparison
 |---|---|---|---|---|---|---|---|---|
 | S1-01 | Move the first-task decisions into the log; record licence checks for the Sprint 1 tools | 1 | 2 | 4 | 2.2 | | Blocked | Needs the three docs files |
 | S1-02 | Python project skeleton: `pyproject.toml`, package layout, one passing test | 2 | 3 | 6 | 3.3 | | Done (15 Dec) | Decisions: Python version, environment tool, build backend. Licences recorded. Add your actual hours |
-| S1-03 | CI workflow: tests and the 80% coverage gate | 2 | 4 | 8 | 4.3 | | In progress | Git host confirmed on 15 Dec: GitHub Actions, public repository. Decisions taken 18 Dec (coverage.py, whole package for now, line only, SHA-pinned actions). Workflow written; gate still to be proved red and green |
+| S1-03 | CI workflow: tests and the 80% coverage gate | 2 | 4 | 8 | 4.3 | _TBD_ | Done | Git host confirmed on 15 Dec: GitHub Actions, public repository. Decisions taken 18 Dec (coverage.py, whole package for now, line only, SHA-pinned actions). Gate proved on 21 Dec: green on the S1-03 pull request, red on a throwaway pull request at 20% (closed, not merged). Gate scope narrows in S1-04 |
 | S1-04 | Model schema version 1, example, and a `model` package to load, validate and write it | 4 | 6 | 10 | 6.3 | | To do | Decision: validation approach |
 | S1-05 | Mutation gate: mutmut config, a tested score-check script, a CI job | 3 | 6 | 12 | 6.5 | | To do | |
 | S1-18 | CI checks (B+): ruff, mypy, pip-licenses gate, pip-audit as required checks; switch on Dependabot, secret scanning with push protection, and CodeQL | 3 | 4 | 7 | 4.3 | | To do | Added 15 Dec (decision: CI checks beyond the gates). Decisions: ruff rule set, mypy strictness |
